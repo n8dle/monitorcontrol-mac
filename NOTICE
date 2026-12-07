@@ -1,0 +1,10 @@
+MonitorControl (monitorcontrol-mac)
+Copyright 2026 n8dle
+
+DDC/CI brightness over the private IOAVService API on Apple silicon follows the approach of:
+
+- MonitorControl — https://github.com/MonitorControl/MonitorControl (MIT). No code is copied.
+- m1ddc — https://github.com/waydabber/m1ddc (MIT). No code is copied.
+
+This project is not affiliated with the MonitorControl project or with Dell.
+Dell is a trademark of Dell Inc.
