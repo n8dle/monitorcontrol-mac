@@ -20,7 +20,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MainActor.assumeIsolated {
             Log.info("App launched")
             let app = AppController.shared
-            app.prefs.importLocationFromOtherApps()
             app.statusBar.install()
             app.brightness.start()
             app.keys.onBrightness = { up, fine in

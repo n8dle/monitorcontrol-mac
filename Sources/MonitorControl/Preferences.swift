@@ -76,19 +76,4 @@ final class Preferences {
         case .night: nightBrightness = v
         }
     }
-
-    /// Reuses the location saved by the Ambilight or SoundSticks app, if any,
-    /// so the sun schedule works at once without asking for Location Services.
-    func importLocationFromOtherApps() {
-        guard latitude == nil else { return }
-        for suite in ["local.ambilight.controller", "local.soundsticks.controller"] {
-            guard let other = UserDefaults(suiteName: suite),
-                  let lat = other.object(forKey: "latitude") as? Double,
-                  let lon = other.object(forKey: "longitude") as? Double else { continue }
-            latitude = lat
-            longitude = lon
-            Log.info("Location taken from \(suite)")
-            return
-        }
-    }
 }

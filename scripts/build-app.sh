@@ -3,6 +3,7 @@
 #
 # Signing: uses the first "Apple Development" identity in the keychain if there is one, so the
 # Accessibility permission survives rebuilds; otherwise ad-hoc. Override with CODESIGN_IDENTITY.
+# Release builds are ad-hoc (CODESIGN_IDENTITY=-), so the signature carries no personal certificate.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -29,7 +30,8 @@ cp Resources/Info.plist "$APP/Contents/"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 IDENTITY="${CODESIGN_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Apple Development/ {print $2; exit}')}"
 codesign --force --sign "${IDENTITY:--}" "$APP"
-echo "Built $APP (signed: $([ -n "$IDENTITY" ] && echo "Apple Development" || echo ad-hoc))"
+echo "Built $APP (signed: $([ -n "$IDENTITY" ] && [ "$IDENTITY" != "-" ] && echo "Apple Development" || echo ad-hoc))"
+(cd dist && rm -f MonitorControl.zip && ditto -c -k --keepParent MonitorControl.app MonitorControl.zip)
 
 if [ "${1:-}" = "--install" ]; then
   # Never touches the original MonitorControl (me.guillaumeb.MonitorControl): while it occupies

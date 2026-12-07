@@ -18,9 +18,9 @@ but it is a separate app and is not affiliated with that project.
 - **F1/F2.** Brightness moves in 16 steps, like on the built-in display; hold ⌥⇧ for 64 finer
   steps. A brightness indicator in the style of the macOS 26 "Display" indicator shows the level
   (a Liquid Glass panel at the top right). The system one stays empty for external monitors.
-- **Sun times are calculated on this Mac.** The location is taken from the Ambilight or
-  [SoundSticks](https://github.com/n8dle/soundsticks5-mac) app if either already has one. Otherwise it is looked up once through Location
-  Services, or you can enter it by hand in Settings.
+- **Sun times are calculated on this Mac** from your location. On first launch the app asks for
+  Location Services and looks up your location once. You can also enter coordinates by hand in
+  Settings.
 - **Launch at login** is set up on the first launch from `/Applications` or `~/Applications`.
   Turn it off in Settings.
 
@@ -30,10 +30,19 @@ but it is a separate app and is not affiliated with that project.
 - An external monitor that supports DDC/CI brightness. It was tested with a Dell P2415Q on
   USB-C → DisplayPort.
 
-## Build & install
+## Install
+
+1. Download `MonitorControl.zip` from [Releases](https://github.com/n8dle/monitorcontrol-mac/releases),
+   unzip it and move **MonitorControl.app** to Applications.
+2. The app is ad-hoc signed, not notarized, so macOS blocks the first launch. Open System
+   Settings → Privacy & Security and click **Open Anyway**.
+3. Allow **Accessibility** when asked (needed for F1/F2), and Location Services if you want sun
+   times from your location.
+
+## Build from source
 
 ```bash
-scripts/build-app.sh            # → dist/MonitorControl.app
+scripts/build-app.sh            # → dist/MonitorControl.app and dist/MonitorControl.zip
 scripts/build-app.sh --install  # also copies it to /Applications (~/Applications if the original MonitorControl is there)
 ```
 
